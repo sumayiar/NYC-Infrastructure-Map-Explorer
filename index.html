@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYC Infrastructure Map Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="layout">
+      <section class="hero panel">
+        <p class="eyebrow">NYC GIS DASHBOARD</p>
+        <h1>NYC Infrastructure Map Explorer.</h1>
+        <p class="hero-copy">
+          Review infrastructure zones, public assets, and priority service
+          corridors across New York City in one Leaflet-based map. The app ships
+          with embedded GeoJSON-style data so it is easy to demo and customize.
+        </p>
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span>Zones</span>
+            <strong id="zone-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Visible assets</span>
+            <strong id="asset-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Avg. condition</span>
+            <strong id="avg-condition">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar panel">
+        <div class="sidebar-section">
+          <h2>Map Filters</h2>
+          <label class="control">
+            <span>Borough</span>
+            <select id="borough-filter">
+              <option value="all">All boroughs</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Infrastructure type</span>
+            <select id="system-filter">
+              <option value="all">All systems</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Minimum condition score</span>
+            <input
+              id="condition-filter"
+              type="range"
+              min="0"
+              max="100"
+              value="55"
+            />
+            <small id="condition-filter-value">55+</small>
+          </label>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>Operational Layers</h2>
+          <label class="toggle">
+            <input id="toggle-zones" type="checkbox" checked />
+            <span>Infrastructure zones</span>
+          </label>
+          <label class="toggle">
+            <input id="toggle-assets" type="checkbox" checked />
+            <span>Infrastructure assets</span>
+          </label>
+          <label class="toggle">
+            <input id="toggle-routes" type="checkbox" checked />
+            <span>Priority corridors</span>
+          </label>
+        </div>
+
+        <div class="sidebar-section info-card">
+          <p class="eyebrow">SELECTION</p>
+          <h2 id="selection-title">Hover a zone</h2>
+          <p id="selection-copy">
+            Move across the map to inspect borough, infrastructure system,
+            condition score, and asset coverage.
+          </p>
+        </div>
+
+        <div class="sidebar-section legend-card">
+          <h2>Legend</h2>
+          <div class="legend-item">
+            <span class="swatch swatch-low"></span>
+            <p>Needs capital work</p>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-mid"></span>
+            <p>Watch closely</p>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-high"></span>
+            <p>Strong condition</p>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-asset"></span>
+            <p>Infrastructure asset</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="map-shell panel">
+        <div id="map" aria-label="NYC infrastructure GIS map"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
